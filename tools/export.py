@@ -11,7 +11,7 @@ EXCLUDE = {
     'Icons-Talent-Cloud.dc.html', 'States.dc.html', 'States-Basics.dc.html', 'States-Talent-Cloud.dc.html',
     'Emails-Requirement.dc.html', 'Start-Here.dc.html',
 }
-GUEST = {'Full-Report-Signin.dc.html', 'Submit-Review-Signin.dc.html'}
+GUEST = {'Full-Report-Signin.dc.html'}
 SUPPORT = '<script src="./support.js"></script>'
 
 
@@ -55,7 +55,7 @@ def main(proj, out):
                 nxt.append(n)
         s = s.replace(SUPPORT, head_tpl % json.dumps(nxt), 1)
         # The canvas still links some buttons to the earlier Browse screen; use the current one
-        v = '-guest' if '-guest' in f or f in GUEST else ('-prospect' if '-prospect' in f else '')
+        v = '-prospect' if ('-prospect' in f or f in GUEST) else ''
         s = s.replace('href="Browse-Talent-Cloud.dc.html"', 'href="Browse-Talent-Cloud-v2%s.dc.html"' % v)
         s = s.replace('<x-dc>', '<template id="dc-tpl">', 1)
         i = s.rfind('</x-dc>')

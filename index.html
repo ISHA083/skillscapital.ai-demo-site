@@ -43,9 +43,8 @@ h1{margin:28px 0 0;font-size:32px;line-height:1.2;font-weight:600;letter-spacing
 <div class="brand"><span class="mark" aria-hidden="true">SC</span>SkillsCapital</div>
 <h1>Choose a journey</h1>
 <div class="list">
-  <section class="j"><div class="row"><div class="tx"><h2>Prospect</h2><p>A company new to SkillsCapital browses the Talent Cloud and gets a free shortlist.</p></div><button type="button" class="go" data-start="Browse-Talent-Cloud-v2-prospect.dc.html">Start</button></div></section>
+  <section class="j"><div class="row"><div class="tx"><h2>Prospect</h2><p>Anyone not signed in browses the Talent Cloud and gets a free shortlist.</p></div><button type="button" class="go" data-start="Browse-Talent-Cloud-v2-prospect.dc.html">Start</button></div></section>
   <section class="j"><div class="row"><div class="tx"><h2>Client</h2><p>A signed-in client submits a requirement, reviews the shortlist and opens a full report.</p></div><button type="button" class="go" data-start="Main.dc.html">Start</button></div></section>
-  <section class="j"><div class="row"><div class="tx"><h2>Client, not signed in</h2><p>An existing client browses and submits a requirement without signing in.</p></div><button type="button" class="go" data-start="Browse-Talent-Cloud-v2-guest.dc.html">Start</button></div></section>
   <section class="j"><div class="row"><div class="tx"><h2>Partner</h2><p>A partner signs up, sends a sample shortlist and follows the companies they bring.</p></div><button type="button" class="go" data-start="Partner-Signup.dc.html" data-partner="1">Start</button></div>
     <div class="opts">
       <div class="grp"><span class="lbl" id="l-t">Type</span><div class="seg" role="group" aria-labelledby="l-t" data-k="type">
@@ -89,7 +88,7 @@ h1{margin:28px 0 0;font-size:32px;line-height:1.2;font-weight:600;letter-spacing
   });
   var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 400); };
   window.addEventListener('load', function () { idle(function () {
-    ['Browse-Talent-Cloud-v2-prospect.dc.html', 'Main.dc.html', 'Browse-Talent-Cloud-v2-guest.dc.html', 'Partner-Signup.dc.html', 'Partner-Hub.dc.html', 'dc-lite.js?v=58438d3269', 'demo.js?v=ec10551fcd', 'demo.css?v=ebafb93655'].forEach(function (u) {
+    ['Browse-Talent-Cloud-v2-prospect.dc.html', 'Main.dc.html', 'Partner-Signup.dc.html', 'Partner-Hub.dc.html', 'dc-lite.js?v=58438d3269', 'demo.js?v=ec10551fcd', 'demo.css?v=ebafb93655'].forEach(function (u) {
       var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l);
     });
   }); });
