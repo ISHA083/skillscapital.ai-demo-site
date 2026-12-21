@@ -3,7 +3,7 @@
 
 Usage: python3 export.py <canvas project dir> <output dir>
 """
-import json, os, re, shutil, sys
+import hashlib, json, os, re, shutil, sys
 
 SRC_DIR = os.path.dirname(os.path.abspath(__file__)) + '/src'
 EXCLUDE = {
@@ -29,20 +29,31 @@ def main(proj, out):
         p = os.path.join(out, name)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 
-    head = (
+    ver = {}
+    for name in ('dc-lite.js', 'demo.js', 'demo.css'):
+        ver[name] = hashlib.sha1(open(os.path.join(SRC_DIR, name), 'rb').read()).hexdigest()[:10]
+    head_tpl = (
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<meta name="robots" content="noindex, nofollow">\n'
-        '<link rel="stylesheet" href="demo.css">\n'
-        '<script>window.DEMO_PAGES=%s;</script>\n'
-        '<script src="dc-lite.js"></script>\n'
-        '<script src="demo.js" defer></script>' % json.dumps(pages)
+        '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        '<link rel="stylesheet" href="demo.css?v=%s">\n'
+        '<script>window.DEMO_PAGES=%s;window.DEMO_NEXT=%%s;</script>\n'
+        '<script src="dc-lite.js?v=%s"></script>\n'
+        '<script src="demo.js?v=%s" defer></script>' % (ver['demo.css'], json.dumps(pages), ver['dc-lite.js'], ver['demo.js'])
     )
     missing_links = {}
     for f in pages:
         s = open(os.path.join(proj, f), encoding='utf-8').read()
         if SUPPORT not in s:
             print('WARN no support.js line:', f)
-        s = s.replace(SUPPORT, head, 1)
+        # every screen this one can lead to (links and script navigation), for loading ahead
+        nxt = []
+        for m in re.finditer(r'([A-Za-z0-9_.-]+\.dc\.html)', s):
+            n = m.group(1)
+            if n != f and n in pages and n not in nxt:
+                nxt.append(n)
+        s = s.replace(SUPPORT, head_tpl % json.dumps(nxt), 1)
         # The canvas still links some buttons to the earlier Browse screen; use the current one
         v = '-guest' if '-guest' in f or f in GUEST else ('-prospect' if '-prospect' in f else '')
         s = s.replace('href="Browse-Talent-Cloud.dc.html"', 'href="Browse-Talent-Cloud-v2%s.dc.html"' % v)
@@ -54,13 +65,23 @@ def main(proj, out):
                 missing_links.setdefault(m.group(1), set()).add(f)
         open(os.path.join(out, f), 'w', encoding='utf-8').write(s)
 
-    for name in ('dc-lite.js', 'demo.js', 'demo.css', 'index.html'):
+    for name in ('dc-lite.js', 'demo.js', 'demo.css'):
         shutil.copy(os.path.join(SRC_DIR, name), os.path.join(out, name))
+    idx = open(os.path.join(SRC_DIR, 'index.html'), encoding='utf-8').read()
+    for name, v in ver.items():
+        idx = idx.replace("'%s'" % name, "'%s?v=%s'" % (name, v))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(idx)
     if os.path.isdir(os.path.join(proj, 'img')):
         shutil.copytree(os.path.join(proj, 'img'), os.path.join(out, 'img'))
     json.dump({
         'cleanUrls': False,
-        'headers': [{'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]}],
+        'headers': [
+            {'source': '/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
+            {'source': '/(dc-lite\\.js|demo\\.js|demo\\.css)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
+            {'source': '/', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=300, stale-while-revalidate=86400'}]},
+            {'source': '/(.*)\\.html', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=300, stale-while-revalidate=86400'}]},
+            {'source': '/img/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=86400, stale-while-revalidate=604800'}]},
+        ],
     }, open(os.path.join(out, 'vercel.json'), 'w'), indent=2)
     open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
 

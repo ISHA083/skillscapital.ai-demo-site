@@ -35,6 +35,44 @@
     location.href = (j && j.start) || 'index.html';
   };
 
+
+  /* Load the screens this one leads to ahead of time, so clicks open instantly */
+  var fetched = {};
+  function prefetch(url) {
+    if (!url || fetched[url]) return;
+    fetched[url] = 1;
+    var l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = url;
+    document.head.appendChild(l);
+  }
+  function pageOf(a) {
+    var h = a.getAttribute && a.getAttribute('href');
+    var m = h && /^([^\/?#:]+\.dc\.html)/.exec(h);
+    return m && PAGES.indexOf(m[1]) >= 0 ? m[1] : null;
+  }
+  ['pointerover', 'focusin', 'touchstart'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a) prefetch(pageOf(a));
+    }, { passive: true, capture: true });
+  });
+  function warm() {
+    var list = (window.DEMO_NEXT || []).slice();
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      var p = pageOf(a);
+      if (p && list.indexOf(p) < 0) list.unshift(p);
+    });
+    var i = 0;
+    (function next() {
+      if (i >= list.length || i >= 30) return;
+      prefetch(list[i++]);
+      setTimeout(next, 120);
+    })();
+  }
+  var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 400); };
+  window.addEventListener('load', function () { idle(warm); });
+
   /* Links to screens that aren't in the demo */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');

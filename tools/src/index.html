@@ -87,6 +87,12 @@ h1{margin:28px 0 0;font-size:32px;line-height:1.2;font-weight:600;letter-spacing
       location.href = start;
     });
   });
+  var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 400); };
+  window.addEventListener('load', function () { idle(function () {
+    ['Browse-Talent-Cloud-v2-prospect.dc.html', 'Main.dc.html', 'Browse-Talent-Cloud-v2-guest.dc.html', 'Partner-Signup.dc.html', 'Partner-Hub.dc.html', 'dc-lite.js', 'demo.js', 'demo.css'].forEach(function (u) {
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l);
+    });
+  }); });
 })();
 </script>
 </body>
