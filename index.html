@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SkillsCapital · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#141B25;--card:#1F2735;--border:#2D3748;--border-strong:#3A465A;--text:#F6F7FB;--text-2:#9AA4B5;--hover:#252F42;--accent:#6C65D8;--accent-h:#7A73E0;--focus:#8BD7F6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--text);font-family:Inter,system-ui,sans-serif}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 24px}
+.in{width:100%;max-width:760px}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
+h1{margin:28px 0 0;font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.list{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.j{border:1px solid var(--border);border-radius:16px;background:var(--card);padding:20px 24px}
+.row{display:flex;align-items:center;gap:20px}
+.tx{flex:1;min-width:0}
+.j h2{margin:0;font-size:17px;line-height:1.35;font-weight:600}
+.j p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--text-2)}
+.go{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.go:hover{background:var(--accent-h)}
+.opts{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.grp{display:flex;align-items:center;gap:10px}
+.lbl{font-size:13px;color:var(--text-2)}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--border-strong);border-radius:10px;gap:2px}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--text-2);font:500 13px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--hover);color:var(--text)}
+.alt{margin-left:auto;font-size:13.5px;color:var(--text);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px;font-family:inherit}
+.go:focus-visible,.seg button:focus-visible,.alt:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (max-width:640px){.row{flex-direction:column;align-items:flex-start}.alt{margin-left:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="in">
+<div class="brand"><span class="mark" aria-hidden="true">SC</span>SkillsCapital</div>
+<h1>Choose a journey</h1>
+<div class="list">
+  <section class="j"><div class="row"><div class="tx"><h2>Prospect</h2><p>A company new to SkillsCapital browses the Talent Cloud and gets a free shortlist.</p></div><button type="button" class="go" data-start="Browse-Talent-Cloud-v2-prospect.dc.html">Start</button></div></section>
+  <section class="j"><div class="row"><div class="tx"><h2>Client</h2><p>A signed-in client submits a requirement, reviews the shortlist and opens a full report.</p></div><button type="button" class="go" data-start="Main.dc.html">Start</button></div></section>
+  <section class="j"><div class="row"><div class="tx"><h2>Client, not signed in</h2><p>An existing client browses and submits a requirement without signing in.</p></div><button type="button" class="go" data-start="Browse-Talent-Cloud-v2-guest.dc.html">Start</button></div></section>
+  <section class="j"><div class="row"><div class="tx"><h2>Partner</h2><p>A partner signs up, sends a sample shortlist and follows the companies they bring.</p></div><button type="button" class="go" data-start="Partner-Signup.dc.html" data-partner="1">Start</button></div>
+    <div class="opts">
+      <div class="grp"><span class="lbl" id="l-t">Type</span><div class="seg" role="group" aria-labelledby="l-t" data-k="type">
+        <button type="button" data-v="associate" aria-pressed="true">Associate</button><button type="button" data-v="consulting" aria-pressed="false">Strategic Consulting</button><button type="button" data-v="staffing" aria-pressed="false">Strategic Staffing</button><button type="button" data-v="affiliate" aria-pressed="false">Sales &amp; BD Affiliate</button>
+      </div></div>
+      <div class="grp"><span class="lbl" id="l-g">Location</span><div class="seg" role="group" aria-labelledby="l-g" data-k="geo">
+        <button type="button" data-v="india" aria-pressed="true">India</button><button type="button" data-v="overseas" aria-pressed="false">Overseas</button>
+      </div></div>
+      <button type="button" class="alt" data-start="Partner-Hub.dc.html" data-partner="1">Start at Partner Hub</button>
+    </div>
+  </section>
+</div>
+</div>
+</main>
+<script>
+(function () {
+  var pick = { type: 'associate', geo: 'india' };
+  document.querySelectorAll('.seg').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      pick[g.getAttribute('data-k')] = b.getAttribute('data-v');
+    });
+  });
+  function reset() {
+    try {
+      for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (/^(sc_|scp_|demo_)/.test(k)) localStorage.removeItem(k); }
+      sessionStorage.clear();
+    } catch (e) {}
+  }
+  document.querySelectorAll('[data-start]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var start = b.getAttribute('data-start');
+      reset();
+      try {
+        if (b.getAttribute('data-partner')) { localStorage.setItem('scp_type', pick.type); localStorage.setItem('scp_geo', pick.geo); }
+        localStorage.setItem('demo_journey', JSON.stringify({ start: start, type: pick.type, geo: pick.geo }));
+      } catch (e) {}
+      location.href = start;
+    });
+  });
+})();
+</script>
+</body>
+</html>
