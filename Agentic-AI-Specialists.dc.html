@@ -2835,7 +2835,9 @@ Browse Talent Cloud
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"sidebar":{"editor":"enum","options":["collapsed","expanded"],"default":"collapsed"},"sourceModal":{"editor":"enum","options":["closed","open"],"default":"closed"},"recent":{"editor":"enum","options":["items","empty"],"default":"items"},"searchPreview":{"editor":"enum","options":["live","recent","results","none"],"default":"live"},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
+_inF() { if (this._inD) return; this._inD = true; try { const r = JSON.parse(localStorage.getItem('sc_tcf') || 'null'); localStorage.removeItem('sc_tcf'); if (r && r.k && r.k.length && Date.now() - r.t < 60000) { const sel = {}; r.k.forEach((k) => { sel[k] = true; }); this._inS = r; this.state = Object.assign({}, this.state || {}, { sel: sel }); } } catch (x) {} }
 renderVals() {
+this._inF();
 const st = this.state || {};
 const FI_RES = true;
 const intTog = (n) => { const cur = this.state || {}; const sv = cur.saved || {}; const on = !sv[n]; const id = Date.now(); this.setState({ saved: Object.assign({}, sv, { [n]: on }), toast: 0 }); if (on && typeof window !== 'undefined') setTimeout(() => { const c = this.state || {}; if (c.toast === id && !c.tHold) this.setState({ toast: 0 }); }, 6000); };
@@ -2935,6 +2937,7 @@ const gList = Object.keys(gKeys);
 const missOf = (p) => gList.filter((g) => !gKeys[g].some((k) => p.keys.includes(k)));
 const fullN = TMD.prof.filter((p) => missOf(p).length === 0).length;
 if (gList.length && (count <= 10 || fullN > count)) count = fullN;
+if (this._inS && this._inS.n && selKeys.length === this._inS.k.length && this._inS.k.every((k) => tmSel[k])) count = this._inS.n;
 const estW = (skip) => { const gs = gList.filter((g) => g !== skip).map((g) => byGroup[g]); if (!gs.length) return POOL; const pr = gs.reduce((a, c) => a * (c / POOL), 1); const e = Math.max(0, Math.min(Math.round(POOL * pr * Math.pow(1.7, gs.length - 1)), Math.min(...gs))); return Math.max(e, TMD.prof.filter((p) => missOf(p).every((g) => g === skip)).length); };
 const cutG = gList.length > 1 ? gList.slice().sort((a, b) => estW(b) - estW(a))[0] : (gList[0] || '');
 const cutName = cutG ? gKeys[cutG].map((k) => keyInfo[k].n).join(' or ') : '';
