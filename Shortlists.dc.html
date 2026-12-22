@@ -1390,8 +1390,8 @@ const byId = (id) => all.find((c) => c.id === id);
 // popover
 const P = st.slPop; let pop = { x: 0, y: 0 };
 if (P) { const c = byId(P.id); const ov = c ? over(c) : '';
-  if (c && P.k === 'tech') pop = { t: 'Technical fit', isSrc: true, src: [{ l: 'Custom tech assessment', t: c.tt[0], go: goDash('2C') }, { l: 'AI technical interview', t: c.tt[1], go: goDash('2B') }, { l: 'Public sources', t: c.tt[2], go: goDash('4C') }] };
-  if (c && P.k === 'cult') pop = { t: 'Culture fit', isSrc: true, src: [{ l: 'Video profile', t: c.ct[0], go: goDash('1D') }, { l: 'Sentiment analysis', t: c.ct[1], go: goDash('2D') }] };
+  if (c && P.k === 'tech') pop = { t: 'Technical fit', isSrc: true, src: [{ l: 'Custom tech assessment', t: c.tt[0], go: goDash('2B') }, { l: 'AI technical interview', t: c.tt[1], go: goDash('2A') }, { l: 'Public sources', t: c.tt[2], go: goDash('4C') }] };
+  if (c && P.k === 'cult') pop = { t: 'Culture fit', isSrc: true, src: [{ l: 'Video profile', t: c.ct[0], go: goDash('video') }, { l: 'Sentiment analysis', t: c.ct[1], go: goDash('2C') }] };
   if (c && P.k === 'hr') { const h = c.ints[1]; pop = { t: 'HR qualified', isHr: true, avail: 'Can start in ' + c.days + ' days', loc: c.city + ', India', mode: c.mode, rate: rLong(c), bOk: !ov, bBad: !!ov, bTxt: ov, who: h[4], date: fd(h[0]), go: goDash('4D') }; }
   if (c && P.k === 'ex') { const x = c.ints[0]; pop = { t: 'Expert qualified', isEx: true, who: x[4], date: fd(x[0]), go: goDash('3B') }; }
   pop.x = P.x; pop.y = P.y; pop.href = href; }
