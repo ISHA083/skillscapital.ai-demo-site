@@ -1973,7 +1973,17 @@ _vx() { const st = this.state || {}; const P = st.vxP ?? 0; const R = st.vxR ?? 
 for (let i = 0; i < 6; i++) { o["vxs" + i] = P === i; o["vxk" + i] = (e) => { const t = e && e.target; if (t && t.closest && t.closest("button,a,input,label,[role=checkbox]")) return; this.setState({ vxP: i, vxR: null }); }; o["vxc" + i] = (this._vxBase && this._vxBase[i] || "tt") + (P === i ? " vx-on" : "");
   for (let r = 0; r < 3; r++) { const k = i + "-" + r; o["vxo_" + i + "_" + r] = R === k; o["vxe_" + i + "_" + r] = R === k ? "true" : "false"; o["vxrc_" + i + "_" + r] = "t3-r t3-row" + (R === k ? " t3-on" : ""); o["vxt_" + i + "_" + r] = () => this.setState({ vxR: R === k ? null : k }); } }
 o.vxx = () => this.setState({ vxR: null }); return o; }
-renderVals() { return Object.assign({}, this._rv0(), this._vx(), { l2: this._l2() }); }
+_scPut(o) { const w = window; w.__scPick = o; try { w.sessionStorage.setItem('sc_pick', JSON.stringify(o)); } catch (e) {} }
+_scGet() { const w = window; try { const v = w.sessionStorage.getItem('sc_pick'); return v ? JSON.parse(v) : (w.__scPick || null); } catch (e) { return w.__scPick || null; } }
+_scRef() { try { const r = document.referrer; return r && new URL(r).origin === location.origin ? r.split('/').pop().split(/[?#]/)[0].replace(/\.dc\.html$|\.html$/, '').replace(/\.dc$/, '') : ''; } catch (e) { return ''; } }
+_scSync() { if (typeof window === 'undefined') return; const at = 'tc', page = 'SAP-Talent-Cloud-v2';
+  if (!this._scH) { this._scH = 1; const o = this._scGet(); const ref = this._scRef(); const flow = /^(SAP-FI-Specialists|Submit-|Requirement-|Candidate-Dashboard)/;
+    const keep = o && (at === 'sp' ? (o.at === 'fi' || o.at === 'sp') : (at === 'fi' && (o.at === 'fi' || o.at === 'sp') && (ref ? flow.test(ref) : o.at === 'sp')));
+    if (keep && (Object.keys(o.sel || {}).length || Object.keys(o.saved || {}).length || o.q)) { this._scH = 2; setTimeout(() => { this._scH = 3; this.setState({ sel: o.sel || {}, q: o.q || '', qKeys: o.qKeys || {}, saved: o.saved || {} }); }, 0); } }
+  if (this._scH === 2) return;
+  const s = this.state || {}; const on = (m) => { const r = {}; Object.keys(m || {}).forEach((k) => { if (m[k]) r[k] = true; }); return r; };
+  const v = { at: at, page: page, sel: on(s.sel), q: s.q || '', qKeys: on(s.qKeys), saved: on(s.saved) }; const WHO = {"Ananya Rao": ["Ananya R.", "SAP TM Functional Consultant", "8 yrs"], "Meera Kulkarni": ["Meera K.", "SAP FI/CO Technical Consultant", "7 yrs"], "Aditi Sharma": ["Aditi S.", "SAP S/4HANA Finance Lead", "12 yrs"], "Karthik Menon": ["Karthik M.", "SAP Controlling Consultant", "9 yrs"], "Siddharth Joshi": ["Siddharth J.", "SAP Group Reporting Specialist", "10 yrs"], "Nikhil Patel": ["Nikhil P.", "SAP PP and QM Consultant", "9 yrs"]}; v.who = {}; Object.keys(v.saved).forEach((n) => { if (WHO[n]) v.who[n] = WHO[n]; }); const z = JSON.stringify(v); if (z !== this._scZ) { this._scZ = z; this._scPut(v); } }
+renderVals() { this._scSync(); return Object.assign({}, this._rv0(), this._vx(), { l2: this._l2() }); }
 _l2() { const st = this.state || {}; const K = ['modules', 'solutions', 'functional', 'crossfn', 'delivery', 'context', 'industry', 'integration', 'tools']; const cur = st.l2t || K[0]; const M = st.l2m || 0; const o = {};
     K.forEach((k) => { const on = k === cur; o['c_' + k] = on ? 'on' : ''; o['s_' + k] = on ? 'true' : 'false'; o['x_' + k] = on ? '0' : '-1'; o['g_' + k] = () => this.setState({ l2t: k }); });
     [0, 1].forEach((m) => { o['m' + m] = M === m ? 'on' : ''; o['p' + m] = M === m ? 'true' : 'false'; o['w' + m] = () => { this.setState({ l2m: m }); setTimeout(() => { if (window.__dzFit) window.__dzFit(); }, 40); }; });
