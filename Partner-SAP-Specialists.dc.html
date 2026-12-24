@@ -2732,7 +2732,7 @@ article.rr.rr-on{border-color:#847EE6 !important;box-shadow:0 0 0 1px #847EE6 in
 .sx-bg{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);z-index:2}.sx-bg em{display:block;padding:0 9px;border-radius:99px;background:#FFC83D;color:#1B2230;font:700 10.5px/17px Inter,sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:help;box-shadow:0 0 0 2px var(--card)}.sx-bg .uq-tip{left:-14px;bottom:auto;top:calc(100% + 9px)}.sx-bg .uq-tip:after{bottom:auto !important;top:-5px !important}.sx-bg:hover .uq-tip,.sx-bg em:focus-visible+.uq-tip{opacity:1;visibility:visible;transform:none;transition-delay:.15s,.15s,0s}
 .sx-pl{position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:rgba(20,27,37,.7);display:flex;align-items:center;justify-content:center}
 .sx-ph.no .sx-pl{inset:auto -3px -3px auto;width:24px;height:24px;background:#141B25}
-.sx-n{display:flex;align-items:center;gap:12px;font-size:20px;line-height:27px;font-weight:600;white-space:nowrap}.sx-n b{font-weight:600}
+.sx-n{display:flex;align-items:center;gap:12px;font-size:20px;line-height:27px;font-weight:600;white-space:nowrap}.sx-n b{font-weight:600}.sx-nl{color:inherit;text-decoration:none;text-underline-offset:4px;text-decoration-thickness:1.5px;text-decoration-color:#847EE6}.sx-nl:hover{text-decoration-line:underline}
 .sx-top{font-size:13px;font-weight:600;color:#8A5B00}.theme-dark .sx-top{color:#FFC83D}
 .sx-lt{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:var(--sxp);color:var(--sxs);font-size:12.5px;font-weight:600}
 .sx-r{font-size:15px;line-height:23px;color:var(--sxs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3078,7 +3078,7 @@ rows.forEach((r, i) => { const p = listed[i]; const c = SXC[p.n + '|' + p.r]; co
     sxT: 'Why ' + fn + (bad.length ? ' is a close fit' : ' is a good fit'),
     sxFit: fit, sxShut: !fit, sxFitA: fit ? 'true' : 'false', sxXp: xp, sxXpA: xp ? 'true' : 'false', sxCls: (saved[p.n] ? ' sx-on' : '') + (xp ? ' sx-up' : ''),
     sxTog: () => this.setState({ sxFit: fit ? '' : p.n }), sxOpen: () => { this.setState({ sxXp: xp ? '' : r.id }); if (!xp) setTimeout(() => { const z = document.getElementById('sxz-' + r.id); if (z) { z.focus({ preventScroll: true }); const q = z.closest('.sx-q'); const b = q.getBoundingClientRect().bottom; if (b > window.innerHeight - 16) q.scrollIntoView({ block: 'end', behavior: 'smooth' }); } }, 60); },
-    sxClose: () => { this.setState({ sxXp: '' }); setTimeout(() => { const b = document.getElementById('sxb-' + r.id); if (b) b.focus({ preventScroll: true }); }, 0); }, sxRep: () => { try { localStorage.setItem('sc_dash_rep', '3B'); } catch (e) {} } }); });
+    sxClose: () => { this.setState({ sxXp: '' }); setTimeout(() => { const b = document.getElementById('sxb-' + r.id); if (b) b.focus({ preventScroll: true }); }, 0); } }); });
 const lblKey = (lbl) => Object.keys(keyInfo).find((k) => keyInfo[k].n === lbl);
 const depthDef = [[['Lead', 'Architect or Principal'], 'Leads and architects', 'Can own the delivery']];
 const depth = depthDef.map(([lbl, l, s2]) => { const ks = (Array.isArray(lbl) ? lbl : [lbl]).map(lblKey); const c = ks.reduce((a, k) => a + keyInfo[k].c, 0); const on = ks.every((k) => tmSel[k]); return { l, s: s2, c, on: on ? 'true' : 'false', cls: on ? ' on' : '', toggle: () => { const n = Object.assign({}, (this.state || {}).sel || {}); ks.forEach((k) => { if (on) delete n[k]; else n[k] = true; }); setSel(n); } }; });
